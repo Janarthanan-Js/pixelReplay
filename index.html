@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PixelReplay — 16×16 Pixel Art Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">▣</span>
+        <div>
+          <p class="eyebrow">TASK_02 / PIXEL_REPLAY.JS</p>
+          <h1>PixelReplay</h1>
+          <p class="tagline">16×16 pixel art studio with time-lapse replay</p>
+        </div>
+      </div>
+      <div class="status-pill" id="statusPill" aria-live="polite">
+        <span class="status-dot"></span>
+        <span id="statusText">Ready</span>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <section class="toolbar" aria-label="Drawing tools">
+        <div class="panel">
+          <h2 class="panel-title">Tools</h2>
+          <div class="tool-row">
+            <button type="button" class="tool-btn active" id="penTool" data-tool="pen" aria-pressed="true" title="Pen (P)">
+              <span class="tool-icon">✎</span><span>Pen</span>
+            </button>
+            <button type="button" class="tool-btn" id="eraserTool" data-tool="eraser" aria-pressed="false" title="Eraser (E)">
+              <span class="tool-icon">⌫</span><span>Eraser</span>
+            </button>
+            <button type="button" class="tool-btn" id="fillTool" data-tool="fill" aria-pressed="false" title="Paint Bucket (B)">
+              <span class="tool-icon">▧</span><span>Fill</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Color</h2>
+          <div class="color-current">
+            <label class="color-picker-label" for="colorPicker">
+              <input type="color" id="colorPicker" value="#4f8cff" aria-label="Custom color picker">
+              <span class="color-picker-swatch" id="pickerSwatch"></span>
+              <span class="color-picker-meta">
+                <span class="meta-label">Custom</span>
+                <span class="meta-value" id="colorValue">#4F8CFF</span>
+              </span>
+            </label>
+          </div>
+          <div class="palette" id="palette" aria-label="Color palette">
+            <button type="button" class="swatch selected" data-color="#1a1a1a" style="--swatch:#1a1a1a" aria-label="Black" aria-pressed="true"></button>
+            <button type="button" class="swatch" data-color="#ffffff" style="--swatch:#ffffff" aria-label="White" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#ff4d6d" style="--swatch:#ff4d6d" aria-label="Rose" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#ff8c42" style="--swatch:#ff8c42" aria-label="Orange" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#ffd166" style="--swatch:#ffd166" aria-label="Yellow" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#7ae582" style="--swatch:#7ae582" aria-label="Green" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#4f8cff" style="--swatch:#4f8cff" aria-label="Blue" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#7c5cff" style="--swatch:#7c5cff" aria-label="Purple" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#5ce1e6" style="--swatch:#5ce1e6" aria-label="Cyan" aria-pressed="false"></button>
+            <button type="button" class="swatch" data-color="#b08968" style="--swatch:#b08968" aria-label="Brown" aria-pressed="false"></button>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">History</h2>
+          <div class="tool-row">
+            <button type="button" class="action-btn" id="undoBtn" title="Undo (Ctrl+Z)" disabled>
+              <span class="tool-icon">↶</span><span>Undo</span>
+            </button>
+            <button type="button" class="action-btn" id="redoBtn" title="Redo (Ctrl+Y)" disabled>
+              <span class="tool-icon">↷</span><span>Redo</span>
+            </button>
+          </div>
+          <p class="hint" id="historyHint">0 undo · 0 redo</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Replay</h2>
+          <div class="tool-row">
+            <button type="button" class="action-btn primary" id="replayBtn" title="Replay time-lapse">
+              <span class="tool-icon">▶</span><span>Replay</span>
+            </button>
+            <button type="button" class="action-btn" id="stopReplayBtn" title="Stop replay" disabled>
+              <span class="tool-icon">■</span><span>Stop</span>
+            </button>
+          </div>
+          <div class="speed-row" aria-label="Replay speed">
+            <span class="meta-label">Speed</span>
+            <div class="segmented" id="speedControls">
+              <button type="button" class="speed-btn" data-speed="1" aria-pressed="false">1x</button>
+              <button type="button" class="speed-btn active" data-speed="2" aria-pressed="true">2x</button>
+              <button type="button" class="speed-btn" data-speed="4" aria-pressed="false">4x</button>
+            </div>
+          </div>
+          <p class="hint" id="speedHint">Speed change applies to next replay.</p>
+        </div>
+
+        <div class="panel">
+          <h2 class="panel-title">Board</h2>
+          <div class="tool-row">
+            <button type="button" class="action-btn danger" id="clearBtn" title="Clear board">
+              <span class="tool-icon">✕</span><span>Clear</span>
+            </button>
+            <button type="button" class="action-btn" id="exportBtn" title="Export as PNG">
+              <span class="tool-icon">⇩</span><span>Export PNG</span>
+            </button>
+          </div>
+          <p class="hint autosave-note"><span class="save-dot" id="saveDot"></span><span id="saveText">Auto-saved locally</span></p>
+        </div>
+      </section>
+
+      <section class="canvas-area" aria-label="Pixel canvas">
+        <div class="canvas-frame">
+          <div class="canvas-top">
+            <div>
+              <p class="canvas-label">CANVAS_16X16</p>
+              <p class="canvas-sub" id="canvasSub">Click or drag to paint</p>
+            </div>
+            <div class="coord-readout" id="coordReadout">—</div>
+          </div>
+          <div class="grid-wrap" id="gridWrap">
+            <div id="pixelGrid" class="pixel-grid" role="application" aria-label="16 by 16 pixel drawing grid" tabindex="0">
+            </div>
+            <div class="replay-overlay" id="replayOverlay" aria-hidden="true">
+              <div class="replay-badge">
+                <span class="replay-badge-dot"></span>
+                <span id="replayBadgeText">REPLAYING</span>
+              </div>
+            </div>
+          </div>
+          <div class="canvas-footer">
+            <span id="paintCount">0 strokes recorded</span>
+            <span class="footer-right">Tip: hold and drag to paint</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>PixelReplay.js</span>
+      <span class="footer-sep">/</span>
+      <span>Vanilla HTML · CSS · JS</span>
+      <span class="footer-sep">/</span>
+      <span>DOM Grid + Event Delegation</span>
+    </footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
