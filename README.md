@@ -6,7 +6,7 @@ Built for **Script Wars 2026 — TASK_02: PIXEL_REPLAY.JS**.
 
 ## Live Demo
 
-**Live Website:** [Add your deployed URL here]
+**Live Website:** https://pixelreplay-jet.vercel.app/
 
 ## Screenshots
 
@@ -17,8 +17,6 @@ Built for **Script Wars 2026 — TASK_02: PIXEL_REPLAY.JS**.
 ### Time-Lapse Replay
 
 ![PixelReplay Replay Mode](screenshots/pixelreplay-replay.png)
-
-> Replace these image paths with your actual screenshots. You can also include a short screen recording demonstrating the painting, Undo/Redo, and Replay features.
 
 ## Features
 
@@ -319,12 +317,6 @@ As a result, the board becomes empty, but the previous artwork can still be reco
 - If localStorage is unavailable, the application can still be used during the current browser session.
 - The application uses no external UI frameworks or drawing libraries.
 
-## Future Improvements
-
-- Add additional drawing tools and brush sizes.
-- Support importing existing pixel art.
-- Add more export formats.
-- Introduce customizable grid dimensions.
 
 ## Author
 
